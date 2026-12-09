@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+
+# Generated files
+dist/
+dist-ssr/
+coverage/
+*.log
+
+# Local system/editor files
+.DS_Store
+.idea/
