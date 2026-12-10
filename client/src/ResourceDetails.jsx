@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import api, { getError } from './api'
 
+// the page for one resource: shows everything about it, with Edit and Delete buttons
 function ResourceDetails() {
+  // the id comes from the address, like /resources/abc123
   const { id } = useParams()
   const navigate = useNavigate()
   const [resource, setResource] = useState(null)
@@ -10,18 +12,21 @@ function ResourceDetails() {
   const [loading, setLoading] = useState(true)
   const [deleting, setDeleting] = useState(false)
 
+  // loads this one resource, and loads it again if the id in the address ever changes
   useEffect(() => {
+    // active turns false if we leave the page mid request, so an old answer gets ignored
     let active = true
     api.get(`/resources/${id}`).then(response => {
       if (active) setResource(response.data)
-    }).catch(error => {
-      if (active) setError(getError(error))
+    }).catch(requestError => {
+      if (active) setError(getError(requestError))
     }).finally(() => {
       if (active) setLoading(false)
     })
     return () => { active = false }
   }, [id])
 
+  // delete button: asks first, then deletes on the server and goes back to the list
   async function deleteResource() {
     if (!window.confirm(`Delete "${resource.title}"? This cannot be undone.`)) return
     setDeleting(true)
@@ -29,8 +34,8 @@ function ResourceDetails() {
     try {
       await api.delete(`/resources/${id}`)
       navigate('/resources')
-    } catch (error) {
-      setError(getError(error))
+    } catch (requestError) {
+      setError(getError(requestError))
       setDeleting(false)
     }
   }
@@ -48,6 +53,7 @@ function ResourceDetails() {
           <p className="muted">Added {new Date(resource.submittedAt).toLocaleDateString()}</p>
           {resource.description && <><h2>Description</h2><p className="resource-text">{resource.description}</p></>}
           {resource.content && <><h2>Study material</h2><p className="resource-text">{resource.content}</p></>}
+          {/* only http and https links get shown, and they open in a new tab safely */}
           {resource.url && /^https?:\/\//i.test(resource.url) && (
             <p><a href={resource.url} target="_blank" rel="noopener noreferrer">Open resource link (new tab)</a></p>
           )}

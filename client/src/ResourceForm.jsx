@@ -1,20 +1,26 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import api, { getError } from './api'
+import { CATEGORIES, STUDY_MATERIAL_MAX, trimValues } from './helpers'
 
+// what the form starts as when adding a new resource
 const emptyResource = { title: '', courseName: '', category: '', description: '', content: '', url: '' }
 
+// one form for both adding and editing. if the address has an id we're editing, otherwise we're adding
 function ResourceForm() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [form, setForm] = useState(emptyResource)
   const [courses, setCourses] = useState([])
   const [loading, setLoading] = useState(true)
+  // loadError is for problems getting the page ready. error is for problems saving
   const [loadError, setLoadError] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
+  // gets the course list for the suggestions, and when editing also gets the resource to fill the form with
   useEffect(() => {
+    // active turns false if we leave the page mid request, so an old answer gets ignored
     let active = true
     Promise.all([
       api.get('/courses'),
@@ -27,25 +33,29 @@ function ResourceForm() {
           setForm(Object.fromEntries(Object.keys(emptyResource).map(key => [key, resource[key] || ''])))
         }
       }
-    }).catch(error => {
-      if (active) setLoadError(getError(error))
+    }).catch(requestError => {
+      if (active) setLoadError(getError(requestError))
     }).finally(() => {
       if (active) setLoading(false)
     })
     return () => { active = false }
   }, [id])
 
+  // keeps the form in step with typing. each input's name says which field changed
   function changeField(event) {
     setForm({ ...form, [event.target.name]: event.target.value })
   }
 
+  // submit: checks the required fields and the link, then sends a PUT (editing) or a POST (adding).
+  // on success it goes to that resource's page
   async function saveResource(event) {
     event.preventDefault()
-    const data = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, value.trim()]))
+    const data = trimValues(form)
     if (!data.title || !data.courseName || !data.category) {
       setError('Title, course, and category are required.')
       return
     }
+    // the link is optional, but if there is one it has to be a real http or https address
     if (data.url) {
       try {
         const url = new URL(data.url)
@@ -60,8 +70,8 @@ function ResourceForm() {
     try {
       const response = id ? await api.put(`/resources/${id}`, data) : await api.post('/resources', data)
       navigate(`/resources/${response.data._id}`)
-    } catch (error) {
-      setError(getError(error))
+    } catch (requestError) {
+      setError(getError(requestError))
       setSaving(false)
     }
   }
@@ -76,6 +86,7 @@ function ResourceForm() {
         <form className="panel resource-form" onSubmit={saveResource}>
           <p className="muted">Fields marked * are required.</p>
           {error && <p className="error" role="alert">{error}</p>}
+          {/* the fieldset locks every input and button inside it while the save is in flight */}
           <fieldset disabled={saving}>
             <label>
               Title *
@@ -94,7 +105,7 @@ function ResourceForm() {
               <input name="category" list="resource-categories" value={form.category} onChange={changeField} maxLength={60} required />
             </label>
             <datalist id="resource-categories">
-              {['Notes', 'Study Guide', 'Practice Problems', 'Helpful Link'].map(category => <option key={category} value={category} />)}
+              {CATEGORIES.map(category => <option key={category} value={category} />)}
             </datalist>
             <label>
               Description
@@ -102,7 +113,8 @@ function ResourceForm() {
             </label>
             <label>
               Study material
-              <textarea name="content" value={form.content} onChange={changeField} rows={8} />
+              <textarea name="content" value={form.content} onChange={changeField} rows={8} maxLength={STUDY_MATERIAL_MAX} />
+              <small>Up to {STUDY_MATERIAL_MAX.toLocaleString()} characters.</small>
             </label>
             <label>
               Resource link

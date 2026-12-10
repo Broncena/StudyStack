@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+// the landing page. nothing loads here, it just explains the app and links to the main pages
 function Home() {
   return (
     <>
