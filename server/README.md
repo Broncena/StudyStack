@@ -58,8 +58,12 @@ Base URL: `http://localhost:5000/api/courses`
 | DELETE | `/api/courses/:id` | Delete a course |
 
 ## Seed Data
-Run `npm run seed` to load samplle courses and resources.
+Run `npm run seed` to load sample courses and resources.
 WARNING: DOES DELETE ALL EXISTING DATA FIRST
+
+The script prints which database it is about to wipe and waits for you to type `yes`. Anything else cancels and changes nothing. To skip the question in a script, run `npm run seed -- --yes`.
+
+Course codes are always saved in uppercase, so `cs 1050` and `CS 1050` count as the same code.
 
 ## Testing
 with server running, open a second terminal and run `node test-api.js` to test create, read, update, and error handling.

@@ -37,7 +37,11 @@ async function run() {
   r = await request("POST", "/courses", { name: "No Code" });
   check("Reject course missing code (400)", r.status === 400);
 
+  r = await request("POST", "/courses", { code: "X".repeat(21), name: "Code too long" });
+  check("Reject course code over 20 characters (400)", r.status === 400);
+
   r = await request("POST", "/courses", { code: "TEST 9999", name: "Duplicate" });
+
   check("Reject duplicate course code (409)", r.status === 409);
 
   r = await request("GET", "/courses/abc");
@@ -69,6 +73,15 @@ async function run() {
 
   r = await request("POST", "/resources", { title: "Missing fields" });
   check("Reject resource missing fields (400)", r.status === 400);
+
+  r = await request("POST", "/resources", { title: "T".repeat(121), courseName: "Test Course", category: "Notes" });
+  check("Reject title over 120 characters (400)", r.status === 400);
+
+  r = await request("POST", "/resources", { title: "Bad type", courseName: "Test Course", category: "Notes", description: { oops: true } });
+  check("Reject description sent as an object (400)", r.status === 400);
+
+  r = await request("PUT", "/resources/" + resourceId, { description: "D".repeat(1001) });
+  check("Reject updating description over 1000 characters (400)", r.status === 400);
 
   r = await request("DELETE", "/resources/" + resourceId);
   check("Delete a resource", r.status === 200);
