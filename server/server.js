@@ -27,9 +27,23 @@ app.use((req, res) => {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
 });
 app.use((err, req, res, next) => {
+  // bad data from the client (too long, wrong type) is a 400, not a server problem
+  if (err.name === "ValidationError") 
+  {
+    const problems = Object.values(err.errors).map(problem => problem.message);
+    return res.status(400).json({ message: problems.join(" ") });
+  }
+  if (err.name === "CastError") 
+  { return res.status(400).json({ message: `Invalid value for ${err.path}.` }); }
+
   console.error(err);
-  res.status(err.status || 500).json({ message: err.message || "Unexpected server error." });
+  const status = err.status || 500;
+  // real server problems get a generic message so internal details never reach the browser.
+  // the full error is still in the server log above
+  const message = status >= 500 ? "Unexpected server error." : err.message;
+  res.status(status).json({ message });
 });
+
 
 async function startServer() {
   try {
