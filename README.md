@@ -4,7 +4,7 @@ A MERN web app for sharing course resources
 
 ## Team Members and roles
 - Ethan Bittle - backend (MongoDB set up, Course Mongoose model, seed data) frontend (React app setup with vite)
-- Tristan Gibson -
+- Tristan Gibson - create Node.js
 - Hunter McCall -
 - Bronson Juette -
 
