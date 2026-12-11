@@ -3,7 +3,7 @@ import axios from 'axios'
 // one axios instance that every page uses, so the server address is only set in this spot.
 // VITE_API_URL comes from client/.env.local, and the fallback is the local server
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5001/api',
   timeout: 10000,
 })
 

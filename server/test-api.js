@@ -1,6 +1,6 @@
 //tests the database
 
-const BASE = "http://localhost:5000/api";
+const BASE = "http://localhost:5001/api";
 let passed = 0;
 let failed = 0;
 

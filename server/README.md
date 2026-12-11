@@ -13,7 +13,7 @@ Node.js/Express REST API for the StudyStack course resource sharing application.
 4. Replace `MONGODB_URI` with your MongoDB connection string. Keep credentials private.
 5. Set `CLIENT_ORIGIN` to your React app's origin (Vite commonly uses `http://localhost:5173`; Create React App commonly uses `http://localhost:3000`).
 6. Run `npm run dev` to start the development server, or `npm start`.
-7. Visit `http://localhost:5000/` to check that the API is running.
+7. Visit `http://localhost:5001/` to check that the API is running.
 
 ## Resource fields
 - `title` (required)
@@ -25,7 +25,7 @@ Node.js/Express REST API for the StudyStack course resource sharing application.
 - `submittedAt` (automatically set)
 
 ## API endpoints
-Base URL: `http://localhost:5000/api/resources`
+Base URL: `http://localhost:5001/api/resources`
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -47,7 +47,7 @@ Base URL: `http://localhost:5000/api/resources`
 -`instructor`
 
 ## Course endpoints
-Base URL: `http://localhost:5000/api/courses`
+Base URL: `http://localhost:5001/api/courses`
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -83,7 +83,7 @@ with server running, open a second terminal and run `node test-api.js` to test c
 ## Example Axios usage in React
 ```js
 import axios from "axios";
-const API = "http://localhost:5000/api/resources";
+const API = "http://localhost:5001/api/resources";
 
 const allResources = await axios.get(API);
 const matches = await axios.get(API, { params: { search: "biology", category: "Study Guide" } });
