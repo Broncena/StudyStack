@@ -33,5 +33,3 @@ Slide deck: StudyStack (In zip file)
 5. Open [http://localhost:5173](http://localhost:5173).
 
 Optional: run `npm run seed` from `server` to load sample data. This deletes all existing courses and resources first, so it shows which database it will wipe and waits for you to type `yes`.
-
-Port 5001 avoids the port 5000 conflict with AirPlay on macOS. Restart the servers after changing environment files.
