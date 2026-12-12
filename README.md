@@ -6,7 +6,7 @@ A MERN web app for sharing course resources
 - Ethan Bittle - backend (MongoDB set up, Course Mongoose model, seed data) frontend (React app setup with vite)
 - Tristan Gibson - create Node.js
 - Hunter McCall - frontend (shared helpers), back end (input validation and error handling), database (uppercase course codes, seed confirmation)
-- Bronson Juette -
+- Bronson Juette - Frontend
 
 # Video Presentation
 YouTube link: https://youtu.be/8HANUCAb6gg
