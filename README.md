@@ -9,9 +9,9 @@ A MERN web app for sharing course resources
 - Bronson Juette -
 
 # Video Presentation
-YouTube link: TODO add the link before submitting
+YouTube link: https://youtu.be/8HANUCAb6gg
 
-Slide deck: TODO add the file name (the deck is included in the submission zip and referenced in the video)
+Slide deck: StudyStack (In zip file)
 
 ## How to Run
 
